@@ -1,5 +1,11 @@
 # AdNabu QA Automation Assignment
 
+## Author
+
+**Balaram Tripathy**  
+QA Automation Engineer  
+Python | Selenium | Pytest
+
 ## Overview
 This project automates the product search and add-to-cart functionality of the AdNabu Test Store using Python, Selenium, and Pytest.
 
