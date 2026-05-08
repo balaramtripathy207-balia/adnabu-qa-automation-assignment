@@ -21,13 +21,13 @@ class SearchPage:
 
         self.product_link = (
             By.XPATH,
-            "(//a[contains(@href,'/products/')])[1]"
+            "//a[contains(@href,'the-complete-snowboard')]"
         )
 
     def search_product(self, product_name):
+
         wait = WebDriverWait(self.driver, 10)
 
-        # Click Search Icon
         icon = wait.until(
             EC.element_to_be_clickable(
                 self.search_icon
@@ -36,7 +36,6 @@ class SearchPage:
 
         icon.click()
 
-        # Enter Product Name
         search = wait.until(
             EC.visibility_of_element_located(
                 self.search_box
@@ -45,11 +44,16 @@ class SearchPage:
 
         search.send_keys(product_name)
 
-        # Press Enter
         search.send_keys(Keys.ENTER)
 
+        wait.until(
+            EC.presence_of_element_located(
+                self.product_link
+            )
+        )
+
     def open_product(self):
-        wait = WebDriverWait(self.driver, 20)
+        wait = WebDriverWait(self.driver, 15)
 
         product = wait.until(
             EC.presence_of_element_located(
@@ -58,7 +62,7 @@ class SearchPage:
         )
 
         self.driver.execute_script(
-            "arguments[0].scrollIntoView({block:'center'});",
+            "arguments[0].scrollIntoView(true);",
             product
         )
 
